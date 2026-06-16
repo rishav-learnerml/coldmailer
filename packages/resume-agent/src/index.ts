@@ -6,7 +6,10 @@ export type TailorResult = {
   tailoredResumeMarkdown: string;
 };
 
-export async function tailorResume(resumeText: string, jobDescription: string): Promise<TailorResult> {
+export async function tailorResume(
+  resumeText: string,
+  jobDescription: string,
+): Promise<TailorResult> {
   return {
     missingSkills: [],
     atsKeywords: [],

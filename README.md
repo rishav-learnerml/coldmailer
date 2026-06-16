@@ -6,7 +6,7 @@ Structure:
 
 - apps/web — Next.js React frontend
 - apps/api — Express backend
-- packages/* — shared libs and agents
+- packages/\* — shared libs and agents
 - prisma — Prisma schema & seed
 
 Next steps:

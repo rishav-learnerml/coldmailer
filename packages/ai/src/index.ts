@@ -10,7 +10,9 @@ export interface AIClient {
 export function createAIClient(provider: string, key?: string): AIClient {
   return {
     generate: async (prompt: string) => {
-      return { text: `FAKE_RESPONSE for provider=${provider}: ${prompt.slice(0, 80)}` };
+      return {
+        text: `FAKE_RESPONSE for provider=${provider}: ${prompt.slice(0, 80)}`,
+      };
     },
   };
 }
