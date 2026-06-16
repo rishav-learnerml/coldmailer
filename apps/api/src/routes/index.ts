@@ -1,7 +1,7 @@
-import { Router } from 'express'
+import { Router } from "express";
 
-const router = Router()
+const router = Router();
 
-router.get('/', (req, res) => res.json({ hello: 'cold-mailer api' }))
+router.get("/", (req, res) => res.json({ hello: "cold-mailer api" }));
 
-export default router
+export default router;

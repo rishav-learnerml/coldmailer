@@ -7,6 +7,8 @@ export type ContactExtract = {
   confidence: number;
 };
 
-export async function extractContactsFromJD(text: string): Promise<ContactExtract> {
+export async function extractContactsFromJD(
+  text: string,
+): Promise<ContactExtract> {
   return { confidence: 0.0 };
 }
