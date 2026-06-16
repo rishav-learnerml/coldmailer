@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  email      String   @unique
+  password   String?
+  googleId   String?
+  profile    Profile?
+  resumes    Resume[]
+  gmail      GmailAccount[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Profile {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id])
+  userId        String   @db.ObjectId
+  name          String?
+  phone         String?
+  location      String?
+  targetRoles   String[]
+  skills        String[]
+  experienceYrs Int?
+  avatarUrl     String?
+}
+
+model Resume {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String   @db.ObjectId
+  filePath   String
+  fileName   String
+  mimeType   String
+  content    String?
+  parsedAt   DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model Job {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  title      String
+  company    String
+  location   String?
+  remote     Boolean  @default(false)
+  description String
+  source     String
+  sourceUrl  String
+  postedAt   DateTime?
+  normalizedAt DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model JobMatch {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.ObjectId
+  job       Job      @relation(fields: [jobId], references: [id])
+  jobId     String   @db.ObjectId
+  score     Float
+  createdAt DateTime @default(now())
+}
+
+model TailoredResume {
+  id                      String   @id @default(auto()) @map("_id") @db.ObjectId
+  user                    User     @relation(fields: [userId], references: [id])
+  userId                  String   @db.ObjectId
+  job                     Job?     @relation(fields: [jobId], references: [id])
+  jobId                   String?  @db.ObjectId
+  missingSkills           String[]
+  atsKeywords             String[]
+  summarySuggestions      String[]
+  experienceSuggestions   String[]
+  tailoredResumeMarkdown  String
+  createdAt               DateTime @default(now())
+}
+
+model GeneratedEmail {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String   @db.ObjectId
+  job        Job?     @relation(fields: [jobId], references: [id])
+  jobId      String?  @db.ObjectId
+  variant    String
+  subject    String
+  body       String
+  recipient  String?
+  status     String   @default("draft")
+  sentAt     DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model Contact {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  job            Job?     @relation(fields: [jobId], references: [id])
+  jobId          String?  @db.ObjectId
+  company        String?
+  recruiterName  String?
+  recruiterEmail String?
+  recruiterPhone String?
+  hiringManager  String?
+  confidence     Float
+  sourceUrl      String?
+  createdAt      DateTime @default(now())
+}
+
+model GmailAccount {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id])
+  userId        String   @db.ObjectId
+  googleId      String
+  accessToken   String
+  refreshToken  String
+  scope         String?
+  connectedAt   DateTime @default(now())
+}
