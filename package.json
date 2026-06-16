@@ -1,0 +1,17 @@
+{
+  "name": "cold-mailer",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "turbo": "^1.11.3",
+    "pnpm": "^8.0.0"
+  }
+}
